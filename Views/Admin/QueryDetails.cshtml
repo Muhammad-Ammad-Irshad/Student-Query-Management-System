@@ -1,0 +1,79 @@
+@model SQMS.ViewModels.AdminQueryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Query Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Query Details</h1>
+    <a asp-action="Queries" class="btn btn-secondary">
+        Back to Queries
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h4">@Model.Title</h2>
+
+        <div class="mb-3">
+            <span class="badge bg-primary">@Model.Status</span>
+            <span class="badge bg-secondary">@Model.Priority</span>
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Student</dt>
+            <dd class="col-sm-9">@Model.StudentName</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.CategoryName</dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@(Model.DepartmentName ?? "Not assigned")</dd>
+
+            <dt class="col-sm-3">Assigned staff</dt>
+            <dd class="col-sm-9">
+                @(Model.AssignedStaffName ?? "Not assigned")
+            </dd>
+        </dl>
+
+        <h3 class="h5">Description</h3>
+        <p class="text-break">@Model.Description</p>
+    </div>
+</div>
+
+<h2 class="h4">Conversation</h2>
+
+@foreach (var response in Model.Responses)
+{
+    <div class="card mb-3 @(response.IsInternalNote ? "border-warning" : "")">
+        <div class="card-body">
+            <strong>
+                @response.ResponderName
+                @if (response.IsInternalNote)
+                {
+                    <span class="badge bg-warning text-dark">
+                        Internal note
+                    </span>
+                }
+            </strong>
+            <small class="text-muted d-block">
+                @response.CreatedOn.ToLocalTime()
+                    .ToString("dd MMM yyyy HH:mm")
+            </small>
+            <p class="mt-2 mb-0 text-break">@response.Message</p>
+        </div>
+    </div>
+}
+
+@if (Model.Status != QueryStatus.Closed)
+{
+    <form asp-action="CloseQuery"
+          asp-route-id="@Model.Id"
+          method="post"
+          class="mb-4">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-success">
+            Close Query
+        </button>
+    </form>
+}

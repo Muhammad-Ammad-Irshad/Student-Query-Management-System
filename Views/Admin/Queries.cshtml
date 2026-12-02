@@ -1,0 +1,46 @@
+@model IEnumerable<SQMS.ViewModels.AdminQueryListItemViewModel>
+
+@{
+    ViewData["Title"] = "All Queries";
+}
+
+<h1 class="mb-4">All Queries</h1>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Student</th>
+            <th>Department</th>
+            <th>Assigned Staff</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var query in Model)
+        {
+            <tr>
+                <td>@query.Title</td>
+                <td>@query.StudentName</td>
+                <td>@(query.DepartmentName ?? "Not assigned")</td>
+                <td>@(query.AssignedStaffName ?? "Not assigned")</td>
+                <td>@query.Status</td>
+                <td>@query.Priority</td>
+                <td>
+                    <a asp-action="QueryDetails"
+                       asp-route-id="@query.Id"
+                       class="btn btn-sm btn-outline-primary">
+                        Details
+                    </a>
+                    <a asp-action="AssignQuery"
+                       asp-route-id="@query.Id"
+                       class="btn btn-sm btn-outline-secondary">
+                        Assign
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

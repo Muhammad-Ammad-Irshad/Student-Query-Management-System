@@ -1,8 +1,110 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-section">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <span class="hero-label">University Support Portal</span>
+
+            <h1 class="hero-title">
+                Submit, track, and resolve your university queries.
+            </h1>
+
+            <p class="hero-text">
+                SQMS connects students, staff, and administrators in one
+                organized platform for managing student support queries.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                @if (User.IsInRole("Student"))
+                {
+                    <a asp-controller="Student"
+                       asp-action="Create"
+                       class="btn btn-primary btn-lg">
+                        Submit a Query
+                    </a>
+
+                    <a asp-controller="Student"
+                       asp-action="Index"
+                       class="btn btn-outline-primary btn-lg">
+                        View My Queries
+                    </a>
+                }
+                else if (User.IsInRole("Staff"))
+                {
+                    <a asp-controller="Staff"
+                       asp-action="Queries"
+                       class="btn btn-primary btn-lg">
+                        View Department Queries
+                    </a>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin"
+                       asp-action="Dashboard"
+                       class="btn btn-primary btn-lg">
+                        Open Admin Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-primary btn-lg">
+                        Sign In
+                    </a>
+
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn btn-outline-primary btn-lg">
+                        Register as a Student
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="hero-card">
+                <div class="hero-icon">?</div>
+                <h2 class="h4">Need help?</h2>
+                <p class="mb-0">
+                    Submit your question and follow its progress from
+                    submission to resolution.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h2 class="h5">Submit Queries</h2>
+            <p>
+                Describe your issue and send it to the correct department.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h2 class="h5">Track Progress</h2>
+            <p>
+                Monitor statuses, staff replies, and important updates.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h2 class="h5">Get Resolved</h2>
+            <p>
+                Continue the conversation until your query is resolved.
+            </p>
+        </div>
+    </div>
+</section>

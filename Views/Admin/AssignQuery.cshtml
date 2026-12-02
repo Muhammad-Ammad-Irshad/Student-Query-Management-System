@@ -1,0 +1,50 @@
+@model SQMS.ViewModels.AdminQueryAssignmentViewModel
+
+@{
+    ViewData["Title"] = "Assign Query";
+}
+
+<h1>Assign Query</h1>
+
+<form asp-action="AssignQuery"
+      asp-route-id="@Model.Id"
+      method="post"
+      class="col-md-8">
+    @Html.AntiForgeryToken()
+
+    <input asp-for="Id" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="DepartmentId" class="form-label">
+            Department
+        </label>
+        <select asp-for="DepartmentId"
+                asp-items="Model.Departments"
+                class="form-select">
+            <option value="">Select department</option>
+        </select>
+        <span asp-validation-for="DepartmentId"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AssignedStaffId" class="form-label">
+            Staff member
+        </label>
+        <select asp-for="AssignedStaffId"
+                asp-items="Model.StaffMembers"
+                class="form-select">
+            <option value="">Not assigned</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Assignment</button>
+    <a asp-action="Queries" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

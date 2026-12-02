@@ -1,0 +1,43 @@
+@model SQMS.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<h2 class="h4">Queries by Status</h2>
+
+<div class="row g-3 mb-4">
+    @foreach (var item in Model.StatusCounts)
+    {
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="h6 text-muted">@item.Status</h3>
+                    <p class="display-6 mb-0">@item.Count</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="h4">Queries by Department</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Department</th>
+            <th>Queries</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DepartmentCounts)
+        {
+            <tr>
+                <td>@item.DepartmentName</td>
+                <td>@item.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
