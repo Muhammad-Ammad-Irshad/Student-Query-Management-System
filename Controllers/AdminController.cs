@@ -225,6 +225,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeactivateUser(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var user = await _context.Users.FindAsync(id);
 
             if (user is null)
@@ -233,7 +238,10 @@ namespace SQMS.Controllers
             }
 
             user.IsActive = false;
+
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "The user was deactivated.";
 
             return RedirectToAction(nameof(Users));
         }
@@ -348,6 +356,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteDepartment(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var department = await _context.Departments
                 .Include(item => item.StaffMembers)
                 .Include(item => item.Queries)
@@ -358,7 +371,8 @@ namespace SQMS.Controllers
                 return NotFound();
             }
 
-            if (department.StaffMembers.Any() || department.Queries.Any())
+            if (department.StaffMembers.Any() ||
+                department.Queries.Any())
             {
                 TempData["ErrorMessage"] =
                     "This department cannot be deleted because it is used by existing users or queries.";
@@ -367,7 +381,10 @@ namespace SQMS.Controllers
             }
 
             _context.Departments.Remove(department);
+
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "The department was deleted.";
 
             return RedirectToAction(nameof(Departments));
         }
@@ -479,6 +496,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteCategory(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var category = await _context.QueryCategories
                 .Include(item => item.Queries)
                 .SingleOrDefaultAsync(item => item.Id == id);
@@ -498,6 +520,8 @@ namespace SQMS.Controllers
 
             _context.QueryCategories.Remove(category);
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "The category was deleted.";
 
             return RedirectToAction(nameof(Categories));
         }
@@ -639,6 +663,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CloseQuery(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var query = await _context.Queries.FindAsync(id);
 
             if (query is null)
@@ -647,7 +676,10 @@ namespace SQMS.Controllers
             }
 
             query.Status = QueryStatus.Closed;
+
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "The query was closed.";
 
             return RedirectToAction(nameof(QueryDetails), new { id });
         }

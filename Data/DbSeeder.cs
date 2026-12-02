@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Identity;
 using SQMS.Models;
 
@@ -76,7 +77,10 @@ namespace SQMS.Data
                     IsActive = true
                 };
 
-                admin.PasswordHash = passwordHasher.HashPassword(admin, "Admin@123");
+                admin.PasswordHash = passwordHasher.HashPassword(
+                    admin,
+                    GetSeedPassword("SQMS_ADMIN_PASSWORD"));
+
                 context.Users.Add(admin);
             }
 
@@ -106,7 +110,7 @@ namespace SQMS.Data
 
                     staff.PasswordHash = passwordHasher.HashPassword(
                         staff,
-                        "Staff@123");
+                        GetSeedPassword("SQMS_STAFF_PASSWORD"));
 
                     context.Users.Add(staff);
                 }
@@ -126,12 +130,27 @@ namespace SQMS.Data
 
                 student.PasswordHash = passwordHasher.HashPassword(
                     student,
-                    "Student@123");
+                    GetSeedPassword("SQMS_STUDENT_PASSWORD"));
 
                 context.Users.Add(student);
             }
 
             context.SaveChanges();
+        }
+
+        private static string GetSeedPassword(string environmentVariableName)
+        {
+            var password = Environment.GetEnvironmentVariable(
+                environmentVariableName);
+
+            if (!string.IsNullOrWhiteSpace(password))
+            {
+                return password;
+            }
+
+            // Generate a temporary password when no local development password exists.
+            return Convert.ToBase64String(
+                RandomNumberGenerator.GetBytes(32));
         }
     }
 }

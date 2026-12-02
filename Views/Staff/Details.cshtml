@@ -50,11 +50,15 @@
               method="post">
             @Html.AntiForgeryToken()
 
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-2"></div>
+
             <div class="input-group">
                 <select name="Status"
                         class="form-select"
                         asp-items="Html.GetEnumSelectList<QueryStatus>()">
                 </select>
+
                 <button type="submit" class="btn btn-primary">
                     Update Status
                 </button>

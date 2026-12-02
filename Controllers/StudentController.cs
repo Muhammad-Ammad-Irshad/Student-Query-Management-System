@@ -239,6 +239,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var query = await GetStudentQueryAsync(id);
 
             if (query is null || query.Status != QueryStatus.Submitted)
@@ -258,6 +263,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Reopen(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var query = await GetStudentQueryAsync(id);
 
             if (query is null ||
@@ -279,6 +289,11 @@ namespace SQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Close(int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var query = await GetStudentQueryAsync(id);
 
             if (query is null || query.Status != QueryStatus.Resolved)
