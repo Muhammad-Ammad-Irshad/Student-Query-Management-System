@@ -1,0 +1,82 @@
+@model SQMS.ViewModels.StaffQueriesViewModel
+
+@{
+    ViewData["Title"] = "Department Queries";
+}
+
+<h1 class="mb-4">Department Queries</h1>
+
+<form asp-action="Queries" method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label asp-for="Status" class="form-label">Status</label>
+        <select asp-for="Status"
+                asp-items="Html.GetEnumSelectList<QueryStatus>()"
+                class="form-select">
+            <option value="">All statuses</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Priority" class="form-label">Priority</label>
+        <select asp-for="Priority"
+                asp-items="Html.GetEnumSelectList<QueryPriority>()"
+                class="form-select">
+            <option value="">All priorities</option>
+        </select>
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">
+            Filter
+        </button>
+        <a asp-action="Queries" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+@if (!Model.Queries.Any())
+{
+    <div class="alert alert-info">
+        No queries match the selected filters.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Student</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var query in Model.Queries)
+                {
+                    <tr>
+                        <td>@query.Title</td>
+                        <td>@query.StudentName</td>
+                        <td>@query.Status</td>
+                        <td>@query.Priority</td>
+                        <td>
+                            @query.CreatedOn.ToLocalTime()
+                                .ToString("dd MMM yyyy")
+                        </td>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@query.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

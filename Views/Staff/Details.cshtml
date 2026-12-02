@@ -1,0 +1,140 @@
+@model SQMS.ViewModels.StaffQueryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Query Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Query Details</h1>
+    <a asp-action="Queries" class="btn btn-secondary">
+        Back to Queries
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h4">@Model.Title</h2>
+
+        <div class="mb-3">
+            <span class="badge bg-primary">@Model.Status</span>
+            <span class="badge bg-secondary">@Model.Priority</span>
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Student</dt>
+            <dd class="col-sm-9">
+                @Model.StudentName (@Model.StudentEmail)
+            </dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.CategoryName</dd>
+
+            <dt class="col-sm-3">Created</dt>
+            <dd class="col-sm-9">
+                @Model.CreatedOn.ToLocalTime()
+                    .ToString("dd MMM yyyy HH:mm")
+            </dd>
+        </dl>
+
+        <h3 class="h5 mt-4">Description</h3>
+        <p class="text-break">@Model.Description</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">Update Status</h2>
+
+        <form asp-action="UpdateStatus"
+              asp-route-id="@Model.Id"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="input-group">
+                <select name="Status"
+                        class="form-select"
+                        asp-items="Html.GetEnumSelectList<QueryStatus>()">
+                </select>
+                <button type="submit" class="btn btn-primary">
+                    Update Status
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">Conversation</h2>
+
+@if (!Model.Responses.Any())
+{
+    <div class="alert alert-light border">
+        No responses have been posted.
+    </div>
+}
+else
+{
+    foreach (var response in Model.Responses)
+    {
+        <div class="card mb-3
+             @(response.IsInternalNote ? "border-warning" : "")">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>
+                        @response.ResponderName
+                        @if (response.IsInternalNote)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Internal note
+                            </span>
+                        }
+                    </strong>
+                    <small class="text-muted">
+                        @response.CreatedOn.ToLocalTime()
+                            .ToString("dd MMM yyyy HH:mm")
+                    </small>
+                </div>
+                <p class="mb-0 text-break">@response.Message</p>
+            </div>
+        </div>
+    }
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">Reply</h2>
+
+        <form asp-action="Reply"
+              asp-route-id="@Model.Id"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <textarea asp-for="Reply.Message"
+                          class="form-control"
+                          rows="5"></textarea>
+                <span asp-validation-for="Reply.Message"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Reply.IsInternalNote"
+                       class="form-check-input" />
+                <label asp-for="Reply.IsInternalNote"
+                       class="form-check-label">
+                    Internal note
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Post Reply
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

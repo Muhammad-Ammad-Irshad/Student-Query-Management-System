@@ -1,0 +1,21 @@
+@model SQMS.ViewModels.StaffDashboardViewModel
+
+@{
+    ViewData["Title"] = "Staff Dashboard";
+}
+
+<h1 class="mb-4">Staff Dashboard</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-primary shadow-sm">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Open Department Queries</h2>
+                <p class="display-5">@Model.OpenQueryCount</p>
+                <a asp-action="Queries" class="btn btn-primary">
+                    View Queries
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

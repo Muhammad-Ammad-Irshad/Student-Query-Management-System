@@ -1,0 +1,51 @@
+@model IEnumerable<SQMS.ViewModels.StudentQueryListItemViewModel>
+
+@{
+    ViewData["Title"] = "My Queries";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My Queries</h1>
+    <a asp-action="Create" class="btn btn-primary">Submit Query</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not submitted any queries yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Department</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var query in Model)
+                {
+                    <tr>
+                        <td>@query.Title</td>
+                        <td>@query.Status</td>
+                        <td>@query.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td>@query.DepartmentName</td>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@query.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,140 @@
+@model SQMS.ViewModels.StudentQueryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Query Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Query Details</h1>
+    <a asp-action="Index" class="btn btn-secondary">Back to My Queries</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h4">@Model.Title</h2>
+
+        <div class="mb-3">
+            <span class="badge bg-primary">@Model.Status</span>
+            <span class="badge bg-secondary">@Model.Priority</span>
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.CategoryName</dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@Model.DepartmentName</dd>
+
+            <dt class="col-sm-3">Created</dt>
+            <dd class="col-sm-9">
+                @Model.CreatedOn.ToLocalTime().ToString("dd MMM yyyy HH:mm")
+            </dd>
+        </dl>
+
+        <h3 class="h5 mt-4">Description</h3>
+        <p class="text-break">@Model.Description</p>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">Conversation</h2>
+
+@if (!Model.Responses.Any())
+{
+    <div class="alert alert-light border">
+        No replies have been posted.
+    </div>
+}
+else
+{
+    foreach (var response in Model.Responses)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@response.ResponderName</strong>
+                    <small class="text-muted">
+                        @response.CreatedOn.ToLocalTime()
+                            .ToString("dd MMM yyyy HH:mm")
+                    </small>
+                </div>
+                <p class="mb-0 text-break">@response.Message</p>
+            </div>
+        </div>
+    }
+}
+
+@if (Model.Status != QueryStatus.Closed)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5">Add Follow-up</h3>
+
+            <form asp-action="FollowUp"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <textarea asp-for="FollowUp.Message"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Write your follow-up message"></textarea>
+                    <span asp-validation-for="FollowUp.Message"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Send Follow-up
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="d-flex gap-2">
+    @if (Model.Status == QueryStatus.Submitted)
+    {
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-outline-primary">
+            Edit
+        </a>
+
+        <a asp-action="Delete"
+           asp-route-id="@Model.Id"
+           class="btn btn-outline-danger">
+            Delete
+        </a>
+    }
+
+    @if (Model.Status == QueryStatus.Resolved && !Model.WasReopened)
+    {
+        <form asp-action="Reopen"
+              asp-route-id="@Model.Id"
+              method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-warning">
+                Reopen
+            </button>
+        </form>
+    }
+
+    @if (Model.Status == QueryStatus.Resolved)
+    {
+        <form asp-action="Close"
+              asp-route-id="@Model.Id"
+              method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-success">
+                Close
+            </button>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
